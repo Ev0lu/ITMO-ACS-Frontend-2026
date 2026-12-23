@@ -11,16 +11,17 @@
     <script type="module" src="js/employer.js"></script>
   </head>
   <body>
-    <nav class="container toolbar">
+    <nav aria-label="Основное меню" class="container toolbar">
       <a class="navbar-brand fw-bold" href="index.html">Vacancies</a>
       <div id="account"></div>
     </nav>
     <main class="container">
-      <p id="error" class="alert alert-danger" hidden></p>
+      <p id="error" role="alert" class="alert alert-danger" hidden></p>
       <section id="office" hidden>
         <h1>Мои вакансии</h1>
         <p id="identity" class="text-break"></p>
         <button id="create" class="btn btn-success mb-3">Добавить вакансию</button>
+        <div id="notice" role="status"></div>
         <div id="jobs"></div>
       </section>
 
@@ -60,7 +61,7 @@
             <label>Требования
               <textarea class="form-control" name="requirements" required></textarea>
             </label>
-            <span class="text-danger" id="problem"></span>
+            <span class="text-danger" id="problem" role="alert"></span>
             <div>
               <button type="submit" class="btn btn-success">Сохранить</button>
               <button type="button" class="btn btn-light" data-bs-dismiss="modal">Отмена</button>

@@ -31,7 +31,7 @@ export async function start(render, role) {
       const title = user.role === "applicant" ? "Моё резюме" : "Мои вакансии";
       nav.append(link(title, cabinet(user), "btn btn-light"));
       const exit = document.createElement("button");
-      exit.className = "btn btn-outline-secondary";
+      exit.className = "btn btn-outline-dark";
       exit.textContent = "Выйти";
       exit.onclick = () => {
         store.logout();

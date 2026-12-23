@@ -10,16 +10,16 @@
     <script type="module" src="js/index.js"></script>
   </head>
   <body>
-    <nav class="container toolbar">
+    <nav aria-label="Основное меню" class="container toolbar">
       <a class="navbar-brand fw-bold" href="index.html">Vacancies</a>
       <div id="account"></div>
     </nav>
     <main class="container">
-      <p id="error" class="alert alert-danger" hidden></p>
+      <p id="error" role="alert" class="alert alert-danger" hidden></p>
       <h1>Поиск вакансий</h1>
       <form id="filters" class="card p-3">
         <div class="input-group">
-          <input class="form-control" type="search" name="q" placeholder="Должность или компания" aria-label="Поиск">
+          <input class="form-control" type="search" name="q" placeholder="Должность или компания" aria-label="Должность или компания">
           <button class="btn btn-success">Найти</button>
         </div>
         <div class="row g-2">
@@ -49,8 +49,8 @@
       </form>
 
       <div class="toolbar">
-        <h2 class="h5 mb-0">Вакансии (<span id="count"></span>)</h2>
-        <button class="btn btn-outline-secondary btn-sm" type="reset" form="filters">Сбросить</button>
+        <h2 class="h5 mb-0" aria-live="polite">Вакансии (<span id="count"></span>)</h2>
+        <button class="btn btn-outline-dark btn-sm" type="reset" form="filters">Сбросить</button>
       </div>
       <div id="results"></div>
     </main>

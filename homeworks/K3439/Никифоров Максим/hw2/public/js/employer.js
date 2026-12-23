@@ -2,17 +2,25 @@ import { store } from "./store.js";
 import { start, card, showError } from "./ui.js";
 
 start(async (user) => {
-  const modal = new bootstrap.Modal(document.getElementById("editor"));
+  const editor = document.getElementById("editor");
+  const modal = new bootstrap.Modal(editor);
   const form = document.getElementById("job");
   const list = document.getElementById("jobs");
   const problem = document.getElementById("problem");
+  const create = document.getElementById("create");
+  const notice = document.getElementById("notice");
   let editingId = null;
+  let opener = create;
+
+  editor.addEventListener("shown.bs.modal", () => form.elements.title.focus());
+  editor.addEventListener("hidden.bs.modal", () => opener.focus());
 
   document.getElementById("office").hidden = false;
   document.getElementById("identity").textContent = user.name;
-  document.getElementById("create").onclick = () => edit();
+  create.onclick = () => edit(null, create);
 
-  function edit(job) {
+  function edit(job, button) {
+    opener = button;
     editingId = job ? job.id : null;
     form.reset();
     problem.textContent = "";
@@ -36,9 +44,9 @@ start(async (user) => {
       actions.className = "mt-2";
 
       const change = document.createElement("button");
-      change.className = "btn btn-outline-secondary me-2";
+      change.className = "btn btn-outline-dark me-2";
       change.textContent = "Изменить";
-      change.onclick = () => edit(job);
+      change.onclick = () => edit(job, change);
 
       const remove = document.createElement("button");
       remove.className = "btn btn-outline-danger";
@@ -48,6 +56,8 @@ start(async (user) => {
         try {
           await store.remove(job.id);
           await render();
+          notice.textContent = "Вакансия удалена.";
+          create.focus();
         } catch (error) {
           showError(error);
         }
@@ -71,6 +81,8 @@ start(async (user) => {
       problem.textContent = error.message;
       return;
     }
+    notice.textContent = editingId ? "Вакансия изменена." : "Вакансия добавлена.";
+    opener = create;
     modal.hide();
     render().catch(showError);
   };
